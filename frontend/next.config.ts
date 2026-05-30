@@ -1,0 +1,33 @@
+import type { NextConfig } from 'next'
+
+const backendURL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+const IsDEV = backendURL.startsWith("http://localhost");
+
+const config: NextConfig = {
+  images: {
+    dangerouslyAllowLocalIP: IsDEV,
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '5000',
+        pathname: '/uploads/**',
+      },
+      // YouTube thumbnails
+      {
+        protocol: 'https',
+        hostname: 'img.youtube.com',
+        pathname: '/vi/**',
+      },
+      // Optional: Vimeo thumbnails (if you use Vimeo)
+      {
+        protocol: 'https',
+        hostname: 'i.vimeocdn.com',
+        pathname: '/**',
+      },
+    ]
+  },
+}
+
+export default config
