@@ -30,7 +30,7 @@ export default function RootLayout({
       >
         <AuthProvider>
           {children}
-          <ToastContainer position="top-right" autoClose={3000} />
+          <ToastContainer position="top-right" autoClose={2900} />
         </AuthProvider>
       </body>
     </html>
